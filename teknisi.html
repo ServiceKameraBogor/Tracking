@@ -7,34 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Library Scan Barcode & QR Code -->
   <script src="https://unpkg.com/html5-qrcode"></script>
-  <style>
-    #printableArea { display: none; }
-    @media print {
-      @page { margin: 1cm; size: auto; }
-      body { background: #fff !important; color: #000 !important; }
-      body * { visibility: hidden !important; }
-      #printableArea, #printableArea * { visibility: visible !important; }
-      #printableArea {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        font-size: 10pt;
-        color: #000 !important;
-        background: #fff !important;
-      }
-      .no-print { display: none !important; }
-    }
-  </style>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col items-center p-4 relative">
 
   <!-- OVERLAY SIDEBAR NAVIGASI KIRI -->
-  <div id="sideNavOverlay" onclick="toggleSideNav()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 no-print"></div>
+  <div id="sideNavOverlay" onclick="toggleSideNav()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0"></div>
 
   <!-- DRAWER MENU NAVIGASI KIRI -->
-  <div id="sideNavDrawer" class="fixed top-0 left-0 bottom-0 w-72 bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col justify-between p-4 no-print">
+  <div id="sideNavDrawer" class="fixed top-0 left-0 bottom-0 w-72 bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col justify-between p-4">
     <div class="space-y-4">
       <!-- Header Drawer -->
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
@@ -54,7 +34,7 @@
           <div class="flex items-center gap-2.5">
             <span class="text-lg">📦</span>
             <div>
-              <span class="block">Serah Terima Hari Ini</span>
+              <span class="block">Serah Terima</span>
               <span class="text-[9px] text-slate-400 font-normal group-hover:text-emerald-300">Softcopy Manifest</span>
             </div>
           </div>
@@ -81,17 +61,17 @@
     </div>
   </div>
 
-  <!-- NOTIFIKASI KIRI ATAS UNTUK SERAH TERIMA BARU -->
-  <div id="toastNotification" class="hidden fixed top-4 left-4 z-40 bg-slate-900 text-white border-2 border-amber-400 p-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-xs transition-all duration-300 no-print">
-    <div class="bg-amber-400 text-slate-950 p-2.5 rounded-xl text-xl font-black animate-bounce">📦</div>
+  <!-- NOTIFIKASI TOAST INSTAN (LANGSUNG MUNCUL DI ATAS) -->
+  <div id="toastNotification" class="hidden fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-50 bg-emerald-600 text-white border-2 border-emerald-400 p-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm transition-all duration-300">
+    <div class="bg-white text-emerald-700 p-2 rounded-xl text-lg font-black">✅</div>
     <div class="flex-1 text-xs">
-      <p class="font-black text-amber-300 text-xs">Serah Terima Baru!</p>
-      <p class="text-[11px] text-slate-200 mt-0.5" id="toastText">Ada unit serah terima baru masuk dari Admin.</p>
+      <p class="font-black text-white text-xs" id="toastTitle">Berhasil Disimpan!</p>
+      <p class="text-[11px] text-emerald-100 mt-0.5" id="toastText">Data progress perbaikan telah diperbarui.</p>
     </div>
-    <button onclick="dismissToast()" class="text-slate-400 hover:text-white font-bold text-base px-1.5 py-0.5 rounded-lg hover:bg-slate-800 transition">&times;</button>
+    <button onclick="dismissToast()" class="text-emerald-200 hover:text-white font-bold text-base px-1.5 py-0.5 rounded-lg hover:bg-emerald-700 transition">&times;</button>
   </div>
 
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-5 border border-slate-200 space-y-4 no-print">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-5 border border-slate-200 space-y-4">
     
     <!-- Header & Pilihan Teknisi -->
     <div class="border-b border-slate-200 pb-3 space-y-2">
@@ -111,6 +91,7 @@
         <select id="techSelect" onchange="changeTechnician()" class="bg-amber-300 border border-amber-400 text-slate-950 font-black text-xs p-2 rounded-xl outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer shadow-sm">
           <option value="Adib">👨‍🔧 Adib</option>
           <option value="Oky">👨‍🔧 Oky</option>
+          <option value="Dewa">👨‍🔧 Dewa</option>
         </select>
       </div>
     </div>
@@ -204,7 +185,7 @@
       <div class="relative flex justify-center items-center my-1">
         <div class="w-10 h-10 border-4 border-amber-200 border-t-amber-500 rounded-full animate-spin"></div>
       </div>
-      <p class="text-xs font-bold text-slate-800 animate-pulse">☁️ Sinkronisasi Cloud Database...</p>
+      <p class="text-xs font-bold text-slate-800 animate-pulse">☁️ Memuat Data dari Cloud...</p>
     </div>
 
     <!-- Card Editor Teknisi -->
@@ -259,8 +240,8 @@
         </div>
 
         <!-- Tombol Simpan Instant -->
-        <button type="submit" id="btnSaveSubmit" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
-          <span>💾 Simpan Update Progress</span>
+        <button type="submit" id="btnSaveSubmit" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2 active:scale-95">
+          <span>💾 Simpan Progress Instant</span>
         </button>
       </form>
 
@@ -269,12 +250,12 @@
   </div>
 
   <!-- Copyright Footer -->
-  <div class="mt-2 mb-4 text-[10px] text-slate-400 text-center font-medium leading-relaxed no-print">
-    Copyright by Kevin Eleazar Chandra©<br>Build V1.1
+  <div class="mt-2 mb-4 text-[10px] text-slate-400 text-center font-medium leading-relaxed">
+    Copyright by Kevin Eleazar Chandra©<br>Beta Test V2.7 Optimistic Engine
   </div>
 
   <!-- MODAL DETAIL SELESAI BULAN INI -->
-  <div id="monthlyModal" onclick="closeMonthlyModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0 no-print">
+  <div id="monthlyModal" onclick="closeMonthlyModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0">
     <div onclick="event.stopPropagation()" id="monthlyModalCard" class="bg-white border border-slate-200 w-full max-w-md rounded-2xl p-4 space-y-3 transform scale-95 transition-all duration-300 shadow-2xl">
       
       <div class="flex justify-between items-center border-b border-slate-200 pb-2">
@@ -296,13 +277,13 @@
   </div>
 
   <!-- MODAL SOFTCOPY SURAT SERAH TERIMA -->
-  <div id="manifestModal" onclick="closeManifestModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 transition-all duration-300 opacity-0 no-print">
+  <div id="manifestModal" onclick="closeManifestModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 transition-all duration-300 opacity-0">
     <div onclick="event.stopPropagation()" id="manifestModalCard" class="bg-white border border-slate-200 w-full max-w-lg rounded-2xl p-4 space-y-3 transform scale-95 transition-all duration-300 shadow-2xl max-h-[90vh] flex flex-col">
       
       <div class="flex justify-between items-center border-b border-slate-200 pb-2">
         <div>
           <h3 class="text-xs font-black text-slate-900 flex items-center gap-1.5">
-            <span>📄 SURAT SERAH TERIMA (HARI INI)</span>
+            <span>📄 SOFTCOPY SURAT SERAH TERIMA</span>
           </h3>
           <p class="text-[10px] text-slate-500 font-bold">Penerima: <span id="manifestModalTech">Teknisi Adib</span></p>
         </div>
@@ -314,19 +295,14 @@
         <!-- Render otomatis via JavaScript -->
       </div>
 
-      <div class="flex gap-2 pt-2 border-t border-slate-100">
-        <button onclick="printManifestPDF()" class="flex-1 bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1">
-          <span>🖨️ Cetak / Simpan PDF</span>
-        </button>
-        <button onclick="closeManifestModal()" class="flex-1 bg-slate-900 text-amber-400 font-extrabold py-2.5 rounded-xl text-xs transition">
-          Tutup Jendela
-        </button>
-      </div>
+      <button onclick="closeManifestModal()" class="w-full bg-slate-900 text-amber-400 font-extrabold py-2.5 rounded-xl text-xs transition">
+        Tutup Jendela Surat
+      </button>
     </div>
   </div>
 
   <!-- MODAL LAPORAN PENGHASILAN PER BULAN -->
-  <div id="incomeModal" onclick="closeIncomeModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 transition-all duration-300 opacity-0 no-print">
+  <div id="incomeModal" onclick="closeIncomeModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 transition-all duration-300 opacity-0">
     <div onclick="event.stopPropagation()" id="incomeModalCard" class="bg-white border border-slate-200 w-full max-w-md rounded-2xl p-4 space-y-3 transform scale-95 transition-all duration-300 shadow-2xl max-h-[90vh] flex flex-col">
       
       <div class="flex justify-between items-center border-b border-slate-200 pb-2">
@@ -370,8 +346,6 @@
     </div>
   </div>
 
-  <div id="printableArea"></div>
-
   <script>
     const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyp0zx4Thgz1nh4r7OQAwUpE1izZ6gN3hdU85lMSk1vkW9EuKBBRmbGceKt4229e6yZ/exec";
     let html5QrcodeScanner = null;
@@ -384,18 +358,7 @@
     let resetDailyTimeout = null;
     let resetMonthlyTimeout = null;
 
-    // EVENT LISTENER REAL-TIME UNTUK SINKRONISASI LOKAL LANGSUNG DARI WEB ADMIN
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'spkData') {
-        try {
-          allSpkData = JSON.parse(e.newValue) || [];
-          updateDailySummary();
-          renderPendingQueue();
-          updateManifestBadge();
-        } catch(err) {}
-      }
-    });
-
+    // KONTROL SIDEBAR NAVIGASI KIRI
     function toggleSideNav() {
       const overlay = document.getElementById('sideNavOverlay');
       const drawer = document.getElementById('sideNavDrawer');
@@ -404,8 +367,6 @@
       if (document.getElementById('navActiveTech') && techSelect) {
         document.getElementById('navActiveTech').innerText = techSelect.value;
       }
-
-      updateManifestBadge();
 
       if (drawer.classList.contains('-translate-x-full')) {
         overlay.classList.remove('hidden');
@@ -518,6 +479,7 @@
       const techSelect = document.getElementById('techSelect');
       if (techSelect) techSelect.value = savedTech;
 
+      // AMBIL DARI LOCAL STORAGE HP DENGAN KILAT (< 0.01 detik)
       try {
         allSpkData = JSON.parse(localStorage.getItem('spkData')) || [];
       } catch (e) {
@@ -528,11 +490,12 @@
       renderPendingQueue();
       updateManifestBadge();
 
+      // TARIK CLOUD SETIAP 20 DETIK AGAR JARINGAN TIDAK SESAK
       loadDatabase();
 
       setInterval(() => {
         loadDatabase();
-      }, 3000);
+      }, 20000);
     });
 
     function changeTechnician() {
@@ -613,63 +576,41 @@
     }
 
     async function loadDatabase() {
-      // BACA LOCAL STORAGE TERBARU TERLEBIH DAHULU
-      try {
-        const stored = JSON.parse(localStorage.getItem('spkData'));
-        if (Array.isArray(stored) && stored.length > 0) {
-          allSpkData = stored;
-        }
-      } catch(e) {}
-
       try {
         const noCacheUrl = SHEET_WEB_APP_URL + (SHEET_WEB_APP_URL.includes('?') ? '&' : '?') + '_nc=' + Date.now();
         const res = await fetch(noCacheUrl, { redirect: 'follow' });
         const data = await res.json();
-
         if (Array.isArray(data) && data.length > 0) {
-          const mergedList = [...allSpkData];
+          
+          const localMap = new Map();
+          allSpkData.forEach(item => {
+            const itemId = getVal(item, 'id', 'ID', 'spkId');
+            if (itemId) localMap.set(String(itemId).toLowerCase(), item);
+          });
 
-          data.forEach(cloudItem => {
-            const cloudId = String(getVal(cloudItem, 'id', 'ID', 'spkId') || '').toLowerCase().trim();
-            if (!cloudId) return;
-
-            const localIdx = mergedList.findIndex(x => String(getVal(x, 'id', 'ID', 'spkId') || '').toLowerCase().trim() === cloudId);
-
-            if (localIdx !== -1) {
-              const localItem = mergedList[localIdx];
+          data.forEach(newItem => {
+            const idKey = String(getVal(newItem, 'id', 'ID', 'spkId') || '').toLowerCase();
+            const localItem = localMap.get(idKey);
+            
+            if (localItem) {
               const isRecentlyEditedLocally = (Date.now() - (localItem.lastLocalEdit || 0)) < 300000;
-
-              Object.keys(localItem).forEach(k => {
-                if (cloudItem[k] === undefined || cloudItem[k] === null || cloudItem[k] === '') {
-                  cloudItem[k] = localItem[k];
-                }
-              });
-
               if (isRecentlyEditedLocally) {
-                cloudItem.status = localItem.status;
-                cloudItem.Status = localItem.status;
-                cloudItem.notes = localItem.notes;
-                cloudItem.rincianBiaya = localItem.rincianBiaya;
-                cloudItem.biaya = localItem.biaya;
-                cloudItem.teknisiName = localItem.teknisiName || localItem.teknisi;
-                cloudItem.updatedBy = localItem.updatedBy;
-                cloudItem.completedAt = localItem.completedAt;
-                cloudItem.completedAtTimestamp = localItem.completedAtTimestamp;
-                cloudItem['Tanggal Selesai'] = localItem['Tanggal Selesai'];
-                cloudItem.lastLocalEdit = localItem.lastLocalEdit;
+                newItem.status = localItem.status;
+                newItem.Status = localItem.status;
+                newItem.notes = localItem.notes;
+                newItem.rincianBiaya = localItem.rincianBiaya;
+                newItem.biaya = localItem.biaya;
+                newItem.teknisiName = localItem.teknisiName || localItem.teknisi;
+                newItem.updatedBy = localItem.updatedBy;
+                newItem.completedAt = localItem.completedAt;
+                newItem.completedAtTimestamp = localItem.completedAtTimestamp;
+                newItem['Tanggal Selesai'] = localItem['Tanggal Selesai'];
+                newItem.lastLocalEdit = localItem.lastLocalEdit;
               }
-
-              if (localItem.serahTerimaTech) cloudItem.serahTerimaTech = localItem.serahTerimaTech;
-              if (localItem.serahTerimaDate) cloudItem.serahTerimaDate = localItem.serahTerimaDate;
-              if (localItem.serahTerima !== undefined) cloudItem.serahTerima = localItem.serahTerima;
-
-              mergedList[localIdx] = cloudItem;
-            } else {
-              mergedList.push(cloudItem);
             }
           });
 
-          allSpkData = mergedList;
+          allSpkData = data;
           localStorage.setItem('spkData', JSON.stringify(allSpkData));
         }
       } catch (err) {
@@ -686,82 +627,30 @@
 
     function isTechMatched(item, currentTech) {
       if (!item) return false;
-      const target = String(currentTech || '').toLowerCase().trim();
-      if (!target) return false;
-
-      const keysToCheck = [
-        'teknisiName', 'teknisi', 'Teknisi', 'Nama Teknisi', 
-        'serahTerimaTech', 'serahTerimaTeknisi', 'penerima', 'penerimaTeknisi', 
-        'updatedBy', 'Updated By', 'assignedTo'
-      ];
-
-      for (let key of keysToCheck) {
-        const val = String(item[key] || '').toLowerCase().trim();
-        if (val && (val.includes(target) || target.includes(val))) {
-          return true;
-        }
-      }
-      return false;
+      const target = currentTech.toLowerCase().trim();
+      const techVal = String(getVal(item, 'teknisiName', 'teknisi', 'Teknisi', 'Nama Teknisi', 'updatedBy', 'Updated By') || '').toLowerCase();
+      
+      return techVal.includes(target);
     }
 
-    // MENGAMBIL DAFTAR SERAH TERIMA KHUSUS HARI INI SECARA PRESISI
     function getManifestListForTech(currentTech) {
       try {
-        const storedData = JSON.parse(localStorage.getItem('spkData'));
-        if (Array.isArray(storedData) && storedData.length > 0) {
-          allSpkData = storedData;
-        }
+        allSpkData = JSON.parse(localStorage.getItem('spkData')) || [];
       } catch(e) {}
 
-      if (!Array.isArray(allSpkData)) return [];
-
-      const today = new Date();
-
       return allSpkData.filter(item => {
-        // 1. Cek apakah ada penerima / teknisi serah terima yang cocok
-        const stTech = getVal(item, 'serahTerimaTech', 'serahTerimaTeknisi', 'penerima');
-        const techMatched = isTechMatched(item, currentTech) || (stTech && isTechMatched({ teknisi: stTech }, currentTech));
-        if (!techMatched) return false;
-
-        // 2. Wajib secara eksplisit memiliki penanda Serah Terima (bukan SPK biasa)
-        const stDate = getVal(item, 'serahTerimaDate', 'tanggalSerahTerima', 'manifestDate');
-        const stFlag = getVal(item, 'serahTerima', 'isSerahTerima', 'statusSerahTerima');
-
-        let hasManifest = false;
-
-        if (stTech && isTechMatched({ teknisi: stTech }, currentTech)) {
-          hasManifest = true;
-        } else if (stFlag && String(stFlag).toLowerCase() !== 'false' && String(stFlag) !== '0') {
-          hasManifest = true;
-        } else if (stDate && String(stDate).trim() !== '' && String(stDate) !== '-') {
-          hasManifest = true;
-        }
-
-        if (!hasManifest) return false;
-
-        // 3. Filter khusus hari ini
-        const dateStr = stDate || getVal(item, 'serahTerimaDate', 'tanggalSerahTerima');
-        if (dateStr) {
-          const parsedDate = parseAnyDate(dateStr);
-          if (parsedDate) {
-            return parsedDate.getDate() === today.getDate() &&
-                   parsedDate.getMonth() === today.getMonth() &&
-                   parsedDate.getFullYear() === today.getFullYear();
-          }
-        }
-        return true;
+        const techMatch = isTechMatched(item, currentTech);
+        const hasManifest = getVal(item, 'serahTerimaDate') || getVal(item, 'serahTerimaTech');
+        return techMatch && hasManifest;
       });
     }
 
     function updateManifestBadge() {
-      const techSelect = document.getElementById('techSelect');
-      const currentTech = techSelect ? techSelect.value : 'Adib';
+      const currentTech = document.getElementById('techSelect').value;
       const list = getManifestListForTech(currentTech);
       
       const badgeNav = document.getElementById('manifestBadgeCountNav');
-      if (badgeNav) {
-        badgeNav.innerText = `${list.length} Unit`;
-      }
+      if (badgeNav) badgeNav.innerText = `${list.length} Unit`;
 
       if (list.length > lastHandoverCount && lastHandoverCount !== 0) {
         showToastNotification(`Ada ${list.length} unit Surat Serah Terima baru untuk Teknisi ${currentTech}!`);
@@ -778,7 +667,7 @@
         toast.classList.remove('hidden');
         setTimeout(() => {
           dismissToast();
-        }, 8000);
+        }, 4000);
       }
     }
 
@@ -796,22 +685,22 @@
       container.innerHTML = '';
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-slate-400 italic">Belum ada Surat Serah Terima Softcopy diserahkan hari ini untuk Teknisi ${currentTech}.</div>`;
+        container.innerHTML = `<div class="p-6 text-center text-slate-400 italic">Belum ada Surat Serah Terima Softcopy dikirimkan untuk Teknisi ${currentTech}.</div>`;
       } else {
         const headerDiv = document.createElement('div');
         headerDiv.className = 'bg-slate-50 p-3 rounded-xl border border-slate-200 text-center space-y-1';
         headerDiv.innerHTML = `
           <h4 class="font-black text-slate-900 text-sm">SERVICE KAMERA BOGOR</h4>
-          <p class="text-[10px] text-amber-800 font-extrabold uppercase">SURAT SERAH TERIMA BARANG (MANIFEST HARI INI)</p>
+          <p class="text-[10px] text-amber-800 font-extrabold uppercase">SURAT SERAH TERIMA BARANG (MANIFEST TEKNISI)</p>
           <p class="text-[10px] text-slate-500 font-bold">Total Unit Diserahkan: ${list.length} Unit</p>
         `;
         container.appendChild(headerDiv);
 
         list.forEach((item, index) => {
-          const spkId = getVal(item, 'id', 'ID', 'spkId');
-          const customer = getVal(item, 'name', 'Nama', 'Nama Pelanggan', 'pemilik', 'Pemilik') || '-';
-          const barang = `${getVal(item, 'type', 'Tipe', 'Kategori')} ${getVal(item, 'model', 'Model', 'Tipe Unit')}`.trim();
-          const sn = getVal(item, 'sn', 'SN', 'Serial Number', 'serialNumber') || 'N/A';
+          const spkId = getVal(item, 'id', 'ID');
+          const customer = getVal(item, 'name', 'Nama', 'Nama Pelanggan') || '-';
+          const barang = `${getVal(item, 'type', 'Tipe')} ${getVal(item, 'model', 'Model')}`.trim();
+          const sn = getVal(item, 'sn', 'SN', 'Serial Number') || 'N/A';
           const keluhan = getVal(item, 'issue', 'Keluhan', 'Kerusakan') || '-';
           const kelengkapan = getVal(item, 'kelengkapan', 'Kelengkapan Unit', 'Kelengkapan') || 'Unit Only';
 
@@ -840,99 +729,6 @@
         modalCard.classList.remove('scale-95');
         modalCard.classList.add('scale-100');
       }, 10);
-    }
-
-    function printManifestPDF() {
-      const currentTech = document.getElementById('techSelect').value;
-      const list = getManifestListForTech(currentTech);
-
-      if (list.length === 0) {
-        alert("Tidak ada data Surat Serah Terima hari ini untuk dicetak.");
-        return;
-      }
-
-      const oldTitle = document.title;
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
-      document.title = `Surat_Serah_Terima_${currentTech}_${now.toISOString().slice(0,10)}`;
-
-      let rowsHtml = '';
-      list.forEach((item, index) => {
-        const spkId = getVal(item, 'id', 'ID', 'spkId') || '-';
-        const customer = getVal(item, 'name', 'Nama', 'Nama Pelanggan', 'pemilik', 'Pemilik') || '-';
-        const barang = `${getVal(item, 'type', 'Tipe', 'Kategori')} ${getVal(item, 'model', 'Model', 'Tipe Unit')}`.trim();
-        const sn = getVal(item, 'sn', 'SN', 'Serial Number', 'serialNumber') || 'N/A';
-        const keluhan = getVal(item, 'issue', 'Keluhan', 'Kerusakan') || '-';
-        const kelengkapan = getVal(item, 'kelengkapan', 'Kelengkapan Unit', 'Kelengkapan') || 'Unit Only';
-
-        rowsHtml += `
-          <tr style="border-bottom: 1px solid #ddd;">
-            <td style="padding: 6px; text-align: center; font-weight: bold;">${index + 1}</td>
-            <td style="padding: 6px; font-weight: bold;">${spkId}</td>
-            <td style="padding: 6px; font-weight: bold;">${customer}</td>
-            <td style="padding: 6px; font-weight: bold;">${barang}</td>
-            <td style="padding: 6px; font-family: monospace;">${sn}</td>
-            <td style="padding: 6px; color: #b91c1c; font-weight: bold;">${keluhan}</td>
-            <td style="padding: 6px;">${kelengkapan}</td>
-          </tr>
-        `;
-      });
-
-      document.getElementById('printableArea').innerHTML = `
-        <div style="font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; color: #000; line-height: 1.35; padding: 10px;">
-          <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-start;">
-            <div>
-              <h2 style="margin: 0; font-size: 16pt; font-weight: bold; text-transform: uppercase;">SERVICE KAMERA BOGOR</h2>
-              <p style="margin: 2px 0 0 0; font-size: 9pt;">Ruko, Jl. Bumi Sentosa Raya No.7, Nanggewer Mekar, Kec. Cibinong, Kabupaten Bogor, Jawa Barat 16912</p>
-              <p style="margin: 0; font-size: 9pt;">Telp/WA: 0895-6000-70007</p>
-            </div>
-            <div style="text-align: right; font-size: 9pt; font-weight: bold;">
-              <h3 style="margin: 0; font-size: 12pt; text-transform: uppercase;">SURAT SERAH TERIMA BARANG</h3>
-              <p style="margin: 4px 0 0 0;">Tanggal: ${dateStr}</p>
-              <p style="margin: 0; color: #b91c1c;">Teknisi: Teknisi ${currentTech}</p>
-            </div>
-          </div>
-
-          <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 15px; border: 1px solid #000;">
-            <thead>
-              <tr style="background: #f0f0f0; border-bottom: 2px solid #000; font-weight: bold; text-align: left;">
-                <th style="padding: 6px; text-align: center; width: 30px;">No</th>
-                <th style="padding: 6px;">No. SPK</th>
-                <th style="padding: 6px;">Customer</th>
-                <th style="padding: 6px;">Unit / Tipe Barang</th>
-                <th style="padding: 6px;">Serial Number (SN)</th>
-                <th style="padding: 6px;">Kerusakan / Keluhan</th>
-                <th style="padding: 6px;">Kelengkapan</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rowsHtml}
-            </tbody>
-          </table>
-
-          <div style="background: #f8fafc; border: 1px solid #000; padding: 8px; font-size: 9pt; font-weight: bold; margin-bottom: 30px;">
-            Total Unit Diserahkan Hari Ini: ${list.length} Unit
-          </div>
-
-          <table style="width: 100%; margin-top: 40px; border-collapse: collapse; font-size: 9pt; text-align: center; font-weight: bold;">
-            <tr>
-              <td style="width: 50%; vertical-align: top;">
-                <p style="margin: 0;">Yang Menyerahkan (Admin / Kasir),</p>
-                <div style="height: 50px;"></div>
-                <p style="margin: 0; color: #64748b;">( Nama & Tanda Tangan )</p>
-              </td>
-              <td style="width: 50%; vertical-align: top;">
-                <p style="margin: 0;">Yang Menerima (Teknisi),</p>
-                <div style="height: 50px;"></div>
-                <p style="margin: 0; font-weight: bold;">Teknisi ${currentTech}</p>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-
-      window.print();
-      setTimeout(() => { document.title = oldTitle; }, 1000);
     }
 
     function closeManifestModal() {
@@ -1424,34 +1220,28 @@
       findAndLoadSPK(query);
     }
 
-    async function findAndLoadSPK(spkIdQuery) {
+    // PENCARIAN SPK INSTAN (CEK MEMORI HP TERLEBIH DAHULU)
+    function findAndLoadSPK(spkIdQuery) {
       const query = spkIdQuery.trim().toLowerCase();
       
       let found = allSpkData.find(item => String(getVal(item, 'id', 'ID') || '').trim().toLowerCase() === query);
 
-      if (!found) {
+      if (found) {
+        renderSPKCard(found);
+      } else {
         document.getElementById('loading').classList.remove('hidden');
         document.getElementById('technicianCard').classList.add('hidden');
 
-        await loadDatabase();
-
-        document.getElementById('loading').classList.add('hidden');
-        found = allSpkData.find(item => String(getVal(item, 'id', 'ID') || '').trim().toLowerCase() === query);
-      } else {
-        renderSPKCard(found);
         loadDatabase().then(() => {
-          const fresh = allSpkData.find(item => String(getVal(item, 'id', 'ID') || '').trim().toLowerCase() === query);
-          if (fresh) renderSPKCard(fresh);
+          document.getElementById('loading').classList.add('hidden');
+          found = allSpkData.find(item => String(getVal(item, 'id', 'ID') || '').trim().toLowerCase() === query);
+          if (found) {
+            renderSPKCard(found);
+          } else {
+            alert(`Data SPK "${spkIdQuery}" tidak ditemukan!\nPastikan Nomor SPK sudah benar.`);
+          }
         });
-        return;
       }
-
-      if (!found) {
-        alert(`Data SPK "${spkIdQuery}" tidak ditemukan di Cloud Database!\nPastikan SPK sudah terbit dari Web Admin.`);
-        return;
-      }
-
-      renderSPKCard(found);
     }
 
     function renderSPKCard(found) {
@@ -1493,14 +1283,10 @@
       document.getElementById('technicianCard').classList.remove('hidden');
     }
 
-    async function saveTechnicianUpdate(e) {
+    // FUNGSI SIMPAN OPTIMISTIC INSTAN (0.01 DETIK - PURA-PURA BERHASIL DULU)
+    function saveTechnicianUpdate(e) {
       if (e) e.preventDefault();
       if (!currentActiveSpk) return;
-
-      const btnSave = document.getElementById('btnSaveSubmit');
-      const originalBtnHtml = btnSave.innerHTML;
-      btnSave.disabled = true;
-      btnSave.innerHTML = `<span>⏳ Menyimpan ke Cloud...</span>`;
 
       const currentTech = document.getElementById('techSelect').value;
       const newStatus = document.getElementById('tkStatusSelect').value;
@@ -1512,13 +1298,10 @@
 
       if (oldStatus === 'Selesai' && newStatus !== 'Selesai') {
         const confirmCancel = confirm(`⚠️ Unit ${getVal(currentActiveSpk, 'id', 'ID')} sebelumnya berstatus SELESAI.\n\nYakin ingin mengubah status menjadi "${newStatus}"?\nHitungan 'Selesai Hari Ini & Bulan Ini' akan OTOMATIS BERKURANG.`);
-        if (!confirmCancel) {
-          btnSave.disabled = false;
-          btnSave.innerHTML = originalBtnHtml;
-          return;
-        }
+        if (!confirmCancel) return;
       }
 
+      // 1. UPDATE OBJEK DI MEMORI HP SECARA KILAT
       currentActiveSpk.status = newStatus;
       currentActiveSpk.Status = newStatus;
       currentActiveSpk.notes = newNotes;
@@ -1550,6 +1333,7 @@
         currentActiveSpk['Tanggal Selesai'] = '';
       }
 
+      // 2. SIMPAN INSTAN KE LOCALSTORAGE HP
       try {
         let localData = JSON.parse(localStorage.getItem('spkData')) || [];
         const activeId = getVal(currentActiveSpk, 'id', 'ID');
@@ -1563,35 +1347,28 @@
         allSpkData = localData;
       } catch(err) {}
 
+      // 3. TUTUP LAYAR & BIKIN TAMPILAN BERHASIL SEKETIKA (0,01 DETIK)
       updateDailySummary();
       renderPendingQueue();
-      updateManifestBadge();
 
       const savedSpkId = getVal(currentActiveSpk, 'id', 'ID');
 
-      // PEMBATASAN SINKRONISASI CLOUD MAKSIMAL 3 DETIK
-      const cloudFetchPromise = fetch(SHEET_WEB_APP_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(currentActiveSpk)
-      });
-
-      const timeoutPromise = new Promise(resolve => setTimeout(resolve, 3000));
-
-      try {
-        await Promise.race([cloudFetchPromise, timeoutPromise]);
-      } catch (err) {
-        console.warn("Sync background timeout / error:", err);
-      }
-
-      btnSave.disabled = false;
-      btnSave.innerHTML = originalBtnHtml;
-
       document.getElementById('technicianCard').classList.add('hidden');
       document.getElementById('manualSpkInput').value = '';
+      
+      // Notifikasi Melayang Langsung Muncul
+      showToastNotification(`✅ Progress SPK ${savedSpkId} Berhasil Disimpan!`);
 
-      alert(`✅ Success! [${currentTech}] berhasil memperbarui SPK ${savedSpkId} (${newStatus}).`);
+      // 4. KIRIM KE GOOGLE SHEETS DIBELAKANG LAYAR (SILUMAN / FIRE AND FORGET)
+      const payload = JSON.stringify(currentActiveSpk);
+      setTimeout(() => {
+        fetch(SHEET_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload
+        }).catch(err => console.warn("Background sync error:", err));
+      }, 10);
     }
   </script>
 </body>
