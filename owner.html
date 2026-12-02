@@ -105,6 +105,9 @@
         <button onclick="switchView('oky', 'right'); toggleSidebar();" id="navOky" class="w-full text-left px-3.5 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center gap-2.5 ios-press">
           <span>👨‍🔧</span> Penghasilan Teknisi Oky
         </button>
+        <button onclick="switchView('dewa', 'right'); toggleSidebar();" id="navDewa" class="w-full text-left px-3.5 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center gap-2.5 ios-press">
+          <span>👨‍🔧</span> Penghasilan Teknisi Dewa
+        </button>
         <button onclick="switchView('pedagang', 'right'); toggleSidebar();" id="navPedagang" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center gap-2.5 ios-press">
           <span>🤝</span> Unit & Tagihan Pedagang
         </button>
@@ -153,7 +156,7 @@
         </div>
 
         <!-- CARDS RINGKASAN GLOBAL -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 sm:gap-3">
           <div class="bg-emerald-50/90 border border-emerald-200/80 p-3 sm:p-3.5 rounded-xl shadow-xs flex flex-col justify-between ios-press cursor-pointer">
             <span class="text-[10px] sm:text-xs text-emerald-800 font-bold block leading-tight">Pendapatan Periode Ini</span>
             <div class="mt-1.5">
@@ -178,6 +181,14 @@
             </div>
           </div>
 
+          <div onclick="switchView('dewa', 'right')" class="bg-teal-50/90 border border-teal-200/80 p-3 sm:p-3.5 rounded-xl shadow-xs flex flex-col justify-between ios-press cursor-pointer">
+            <span class="text-[10px] sm:text-xs text-teal-900 font-bold block leading-tight">Pekerjaan Dewa</span>
+            <div class="mt-1.5">
+              <h3 id="totalOmsetDewa" class="text-base sm:text-xl font-black text-teal-950 tracking-tight">Rp 0</h3>
+              <p id="countUnitDewa" class="text-[9px] sm:text-[10px] text-teal-800 font-semibold mt-0.5">0 Unit Selesai</p>
+            </div>
+          </div>
+
           <div onclick="switchView('pedagang', 'right')" class="bg-purple-50/90 border border-purple-200/80 p-3 sm:p-3.5 rounded-xl shadow-xs flex flex-col justify-between ios-press cursor-pointer">
             <span class="text-[10px] sm:text-xs text-purple-900 font-bold block leading-tight">Omset Pedagang</span>
             <div class="mt-1.5">
@@ -196,19 +207,20 @@
 
           <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 shadow-xs">
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[550px] sm:min-w-full">
+              <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[650px] sm:min-w-full">
                 <thead>
                   <tr class="bg-slate-200/70 text-slate-700 border-b border-slate-200 font-bold whitespace-nowrap">
                     <th class="p-2.5 sm:p-3">No. SPK</th>
                     <th class="p-2.5 sm:p-3">Pelanggan</th>
                     <th class="p-2.5 sm:p-3">Unit / Kamera</th>
+                    <th class="p-2.5 sm:p-3">Harga Sparepart</th>
                     <th class="p-2.5 sm:p-3">Teknisi</th>
                     <th class="p-2.5 sm:p-3">Status Bayar</th>
                     <th class="p-2.5 sm:p-3 text-right">Biaya Akhir</th>
                   </tr>
                 </thead>
                 <tbody id="tableTotalBody" class="divide-y divide-slate-200 bg-white">
-                  <tr><td colspan="6" class="p-4 text-center text-slate-400 font-medium">Memuat data...</td></tr>
+                  <tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Memuat data...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -240,19 +252,20 @@
 
         <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 shadow-xs">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[550px] sm:min-w-full">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[650px] sm:min-w-full">
               <thead>
                 <tr class="bg-slate-200/70 text-slate-700 border-b border-slate-200 font-bold whitespace-nowrap">
                   <th class="p-2.5 sm:p-3">No. SPK</th>
                   <th class="p-2.5 sm:p-3">Pelanggan</th>
                   <th class="p-2.5 sm:p-3">Unit / Perangkat</th>
                   <th class="p-2.5 sm:p-3">Rincian Pekerjaan</th>
+                  <th class="p-2.5 sm:p-3">Harga Sparepart</th>
                   <th class="p-2.5 sm:p-3">Status Bayar</th>
                   <th class="p-2.5 sm:p-3 text-right">Biaya Service</th>
                 </tr>
               </thead>
               <tbody id="tableAdibBody" class="divide-y divide-slate-200 bg-white">
-                <tr><td colspan="6" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Adib.</td></tr>
+                <tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Adib.</td></tr>
               </tbody>
             </table>
           </div>
@@ -283,19 +296,64 @@
 
         <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 shadow-xs">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[550px] sm:min-w-full">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[650px] sm:min-w-full">
               <thead>
                 <tr class="bg-slate-200/70 text-slate-700 border-b border-slate-200 font-bold whitespace-nowrap">
                   <th class="p-2.5 sm:p-3">No. SPK</th>
                   <th class="p-2.5 sm:p-3">Pelanggan</th>
                   <th class="p-2.5 sm:p-3">Unit / Perangkat</th>
                   <th class="p-2.5 sm:p-3">Rincian Pekerjaan</th>
+                  <th class="p-2.5 sm:p-3">Harga Sparepart</th>
                   <th class="p-2.5 sm:p-3">Status Bayar</th>
                   <th class="p-2.5 sm:p-3 text-right">Biaya Service</th>
                 </tr>
               </thead>
               <tbody id="tableOkyBody" class="divide-y divide-slate-200 bg-white">
-                <tr><td colspan="6" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Oky.</td></tr>
+                <tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Oky.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAMAN 3B: LAPORAN PENGHASILAN TEKNISI DEWA -->
+      <div id="viewDewa" class="hidden space-y-4 sm:space-y-6">
+        <div class="border-b border-slate-100 pb-2.5 flex justify-between items-center gap-2">
+          <div>
+            <h2 class="font-black text-sm sm:text-base text-slate-900">👨‍🔧 Laporan Teknisi Dewa</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Seluruh unit Selesai dikerjakan Dewa (tidak termasuk Cancel).</p>
+          </div>
+          <button onclick="switchView('total', 'left')" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg ios-press shrink-0">Kembali</button>
+        </div>
+
+        <div class="bg-teal-50 border border-teal-300 p-3.5 sm:p-4 rounded-xl flex flex-col sm:flex-row justify-between sm:items-center gap-2.5 sm:gap-3 shadow-xs">
+          <div>
+            <span class="text-xs text-teal-900 font-bold block">Total Penghasilan Dewa (Periode Terpilih)</span>
+            <h3 id="dewaRevenueDetail" class="text-xl sm:text-2xl font-black text-teal-950 mt-0.5">Rp 0</h3>
+            <p id="dewaSubDetail" class="text-[10px] sm:text-[11px] text-teal-800 font-medium mt-0.5">Lunas: Rp 0 | Belum Lunas: Rp 0</p>
+          </div>
+          <div class="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-teal-200/80 flex sm:flex-col justify-between items-center sm:items-end">
+            <span id="dewaUnitDetail" class="text-base sm:text-lg font-black text-teal-900">0 Unit</span>
+            <span class="text-[10px] text-teal-700 font-medium">Selesai Periode Ini</span>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 shadow-xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[650px] sm:min-w-full">
+              <thead>
+                <tr class="bg-slate-200/70 text-slate-700 border-b border-slate-200 font-bold whitespace-nowrap">
+                  <th class="p-2.5 sm:p-3">No. SPK</th>
+                  <th class="p-2.5 sm:p-3">Pelanggan</th>
+                  <th class="p-2.5 sm:p-3">Unit / Perangkat</th>
+                  <th class="p-2.5 sm:p-3">Rincian Pekerjaan</th>
+                  <th class="p-2.5 sm:p-3">Harga Sparepart</th>
+                  <th class="p-2.5 sm:p-3">Status Bayar</th>
+                  <th class="p-2.5 sm:p-3 text-right">Biaya Service</th>
+                </tr>
+              </thead>
+              <tbody id="tableDewaBody" class="divide-y divide-slate-200 bg-white">
+                <tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Dewa.</td></tr>
               </tbody>
             </table>
           </div>
@@ -359,12 +417,13 @@
         <!-- TABEL UTAMA PEDAGANG -->
         <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 shadow-xs">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[550px] sm:min-w-full">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[650px] sm:min-w-full">
               <thead>
                 <tr class="bg-slate-200/70 text-slate-700 border-b border-slate-200 font-bold whitespace-nowrap">
                   <th class="p-2.5 sm:p-3">No. SPK</th>
                   <th class="p-2.5 sm:p-3">Nama Mitra / Pedagang</th>
                   <th class="p-2.5 sm:p-3">Unit / Perangkat</th>
+                  <th class="p-2.5 sm:p-3">Harga Sparepart</th>
                   <th class="p-2.5 sm:p-3">Teknisi</th>
                   <th class="p-2.5 sm:p-3">Kategori</th>
                   <th class="p-2.5 sm:p-3">Status Bayar</th>
@@ -372,7 +431,7 @@
                 </tr>
               </thead>
               <tbody id="tablePedagangBody" class="divide-y divide-slate-200 bg-white">
-                <tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada unit pedagang tercatat.</td></tr>
+                <tr><td colspan="8" class="p-4 text-center text-slate-400 font-medium">Belum ada unit pedagang tercatat.</td></tr>
               </tbody>
             </table>
           </div>
@@ -398,6 +457,12 @@
     function cleanVal(val, fallback = '-') {
       if (!val || String(val).trim() === '' || String(val).trim() === '?') return fallback;
       return String(val).trim().replace(/\?/g, '-');
+    }
+
+    function getSparepartHarga(item) {
+      if (!item) return '-';
+      const raw = item.sparepartHarga ?? item.hargaSparepart ?? item.hargaPart ?? item.partPrice ?? item['Harga Sparepart'] ?? item['Harga Part'] ?? '';
+      return cleanVal(raw, '-');
     }
 
     function parseNumeric(val) {
@@ -517,7 +582,7 @@
 
     // SLIDE PERGANTIAN TAB ALA iOS
     function switchView(viewName, dir = 'right') {
-      const views = ['total', 'adib', 'oky', 'pedagang'];
+      const views = ['total', 'adib', 'oky', 'dewa', 'pedagang'];
       views.forEach(v => {
         const el = document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`);
         const nav = document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}`);
@@ -620,6 +685,18 @@
         else okyPeriodUnpaid += amt;
       });
 
+      // DEWA
+      const dewaAllUnits = finishedUnits.filter(i => String(i.teknisiName || i.teknisi || '').toLowerCase().includes('dewa'));
+      const dewaPeriodUnits = dewaAllUnits.filter(i => isItemInSelectedMonth(i, selectedMonthKey));
+
+      let dewaPeriodRev = 0, dewaPeriodLunas = 0, dewaPeriodUnpaid = 0;
+      dewaPeriodUnits.forEach(i => {
+        const amt = parseNumeric(i.biaya);
+        dewaPeriodRev += amt;
+        if (String(i.paymentStatus || '').toLowerCase() === 'lunas') dewaPeriodLunas += amt;
+        else dewaPeriodUnpaid += amt;
+      });
+
       // PEDAGANG
       const allPedagangUnits = spkData.filter(item => {
         const st = String(item.status || item.Status || '').toLowerCase().trim();
@@ -652,6 +729,12 @@
       document.getElementById('okySubDetail').innerText = `Lunas: Rp ${okyPeriodLunas.toLocaleString('id-ID')} | Belum Lunas: Rp ${okyPeriodUnpaid.toLocaleString('id-ID')}`;
       document.getElementById('okyUnitDetail').innerText = `${okyPeriodUnits.length} Unit`;
 
+      document.getElementById('totalOmsetDewa').innerText = `Rp ${dewaPeriodRev.toLocaleString('id-ID')}`;
+      document.getElementById('countUnitDewa').innerText = `${dewaPeriodUnits.length} Unit Selesai`;
+      document.getElementById('dewaRevenueDetail').innerText = `Rp ${dewaPeriodRev.toLocaleString('id-ID')}`;
+      document.getElementById('dewaSubDetail').innerText = `Lunas: Rp ${dewaPeriodLunas.toLocaleString('id-ID')} | Belum Lunas: Rp ${dewaPeriodUnpaid.toLocaleString('id-ID')}`;
+      document.getElementById('dewaUnitDetail').innerText = `${dewaPeriodUnits.length} Unit`;
+
       document.getElementById('totalOmsetPedagang').innerText = `Rp ${pedagangPeriodLunasRev.toLocaleString('id-ID')}`;
       document.getElementById('countUnitPedagang').innerText = `${pedagangPeriodUnits.length} Unit Total`;
       document.getElementById('pedagangRevenueDetail').innerText = `Rp ${pedagangPeriodLunasRev.toLocaleString('id-ID')}`;
@@ -667,7 +750,7 @@
       });
 
       if (filteredTotal.length === 0) {
-        tTotal.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 font-medium">Tidak ada data unit selesai pada periode ini.</td></tr>`;
+        tTotal.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Tidak ada data unit selesai pada periode ini.</td></tr>`;
       } else {
         tTotal.innerHTML = filteredTotal.map(i => {
           const isLunas = String(i.paymentStatus || '').toLowerCase() === 'lunas';
@@ -680,6 +763,7 @@
               <td class="p-2.5 sm:p-3 font-bold text-slate-900">${i.id}</td>
               <td class="p-2.5 sm:p-3 font-medium text-slate-800">${cleanVal(i.name, 'Pelanggan')}</td>
               <td class="p-2.5 sm:p-3 text-slate-700">${i.type || 'Unit'}: ${i.model || '-'}</td>
+              <td class="p-2.5 sm:p-3 text-slate-700 font-medium">${getSparepartHarga(i)}</td>
               <td class="p-2.5 sm:p-3 font-bold text-amber-900">👨‍🔧 ${i.teknisiName || i.teknisi || 'Adib'}</td>
               <td class="p-2.5 sm:p-3">${payBadge}</td>
               <td class="p-2.5 sm:p-3 text-right font-black text-slate-900">Rp ${parseNumeric(i.biaya).toLocaleString('id-ID')}</td>
@@ -691,7 +775,7 @@
       // 2. RENDER TABLE ADIB
       const tAdib = document.getElementById('tableAdibBody');
       if (adibPeriodUnits.length === 0) {
-        tAdib.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Teknisi Adib pada periode ini.</td></tr>`;
+        tAdib.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Teknisi Adib pada periode ini.</td></tr>`;
       } else {
         tAdib.innerHTML = adibPeriodUnits.map(i => {
           const isLunas = String(i.paymentStatus || '').toLowerCase() === 'lunas';
@@ -705,6 +789,7 @@
               <td class="p-2.5 sm:p-3 font-medium text-slate-800">${cleanVal(i.name, 'Pelanggan')}</td>
               <td class="p-2.5 sm:p-3 text-slate-700">${i.type || 'Unit'}: ${i.model || '-'}</td>
               <td class="p-2.5 sm:p-3 text-slate-600">${cleanVal(i.rincianBiaya, 'Jasa Service & Kalibrasi')}</td>
+              <td class="p-2.5 sm:p-3 text-slate-700 font-medium">${getSparepartHarga(i)}</td>
               <td class="p-2.5 sm:p-3">${payBadge}</td>
               <td class="p-2.5 sm:p-3 text-right font-black text-slate-900">Rp ${parseNumeric(i.biaya).toLocaleString('id-ID')}</td>
             </tr>
@@ -715,7 +800,7 @@
       // 3. RENDER TABLE OKY
       const tOky = document.getElementById('tableOkyBody');
       if (okyPeriodUnits.length === 0) {
-        tOky.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Teknisi Oky pada periode ini.</td></tr>`;
+        tOky.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Teknisi Oky pada periode ini.</td></tr>`;
       } else {
         tOky.innerHTML = okyPeriodUnits.map(i => {
           const isLunas = String(i.paymentStatus || '').toLowerCase() === 'lunas';
@@ -729,6 +814,32 @@
               <td class="p-2.5 sm:p-3 font-medium text-slate-800">${cleanVal(i.name, 'Pelanggan')}</td>
               <td class="p-2.5 sm:p-3 text-slate-700">${i.type || 'Unit'}: ${i.model || '-'}</td>
               <td class="p-2.5 sm:p-3 text-slate-600">${cleanVal(i.rincianBiaya, 'Jasa Service & Kalibrasi')}</td>
+              <td class="p-2.5 sm:p-3 text-slate-700 font-medium">${getSparepartHarga(i)}</td>
+              <td class="p-2.5 sm:p-3">${payBadge}</td>
+              <td class="p-2.5 sm:p-3 text-right font-black text-slate-900">Rp ${parseNumeric(i.biaya).toLocaleString('id-ID')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 3B. RENDER TABLE DEWA
+      const tDewa = document.getElementById('tableDewaBody');
+      if (dewaPeriodUnits.length === 0) {
+        tDewa.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada data pengerjaan Teknisi Dewa pada periode ini.</td></tr>`;
+      } else {
+        tDewa.innerHTML = dewaPeriodUnits.map(i => {
+          const isLunas = String(i.paymentStatus || '').toLowerCase() === 'lunas';
+          const payBadge = isLunas 
+            ? '<span class="px-2 py-0.5 text-[9px] font-extrabold rounded bg-emerald-100 text-emerald-800">LUNAS</span>'
+            : '<span class="px-2 py-0.5 text-[9px] font-extrabold rounded bg-rose-100 text-rose-800">BELUM LUNAS</span>';
+
+          return `
+            <tr class="hover:bg-slate-50 border-b border-slate-200 ios-press cursor-pointer">
+              <td class="p-2.5 sm:p-3 font-bold text-slate-900">${i.id}</td>
+              <td class="p-2.5 sm:p-3 font-medium text-slate-800">${cleanVal(i.name, 'Pelanggan')}</td>
+              <td class="p-2.5 sm:p-3 text-slate-700">${i.type || 'Unit'}: ${i.model || '-'}</td>
+              <td class="p-2.5 sm:p-3 text-slate-600">${cleanVal(i.rincianBiaya, 'Jasa Service & Kalibrasi')}</td>
+              <td class="p-2.5 sm:p-3 text-slate-700 font-medium">${getSparepartHarga(i)}</td>
               <td class="p-2.5 sm:p-3">${payBadge}</td>
               <td class="p-2.5 sm:p-3 text-right font-black text-slate-900">Rp ${parseNumeric(i.biaya).toLocaleString('id-ID')}</td>
             </tr>
@@ -761,11 +872,12 @@
           unpaidPedagang.forEach(item => {
             const cost = parseNumeric(item.biaya) || parseNumeric(item.estimasiBiaya) || 0;
             sumUnpaid += cost;
+            const partTxt = getSparepartHarga(item);
             itemsHtml += `
               <div class="flex justify-between items-center text-[11px] sm:text-xs bg-white p-2 sm:p-2.5 rounded-lg border border-rose-200 font-medium ios-press">
                 <div class="pr-2">
                   <span class="font-extrabold text-slate-900">${item.id}</span> - <span class="text-slate-800 font-bold">${item.type} ${item.model}</span>
-                  <span class="text-[9px] sm:text-[10px] text-slate-500 block">S/N: ${cleanVal(item.sn, '-')} | Status: Selesai</span>
+                  <span class="text-[9px] sm:text-[10px] text-slate-500 block">S/N: ${cleanVal(item.sn, '-')} | Sparepart: ${partTxt} | Status: Selesai</span>
                 </div>
                 <span class="font-black text-rose-800 shrink-0">Rp ${cost.toLocaleString('id-ID')}</span>
               </div>
@@ -785,7 +897,7 @@
       }
 
       if (filteredPedagang.length === 0) {
-        tPedagang.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Tidak ada unit pedagang yang cocok dengan pencarian pada periode ini.</td></tr>`;
+        tPedagang.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400 font-medium">Tidak ada unit pedagang yang cocok dengan pencarian pada periode ini.</td></tr>`;
       } else {
         tPedagang.innerHTML = filteredPedagang.map(i => {
           const isLunas = String(i.paymentStatus || '').toLowerCase() === 'lunas';
@@ -802,6 +914,7 @@
               <td class="p-2.5 sm:p-3 font-bold text-slate-900">${i.id}</td>
               <td class="p-2.5 sm:p-3 font-medium text-slate-800">${cleanVal(i.name, 'Pedagang')}</td>
               <td class="p-2.5 sm:p-3 text-slate-700">${i.type || 'Unit'}: ${i.model || '-'}</td>
+              <td class="p-2.5 sm:p-3 text-slate-700 font-medium">${getSparepartHarga(i)}</td>
               <td class="p-2.5 sm:p-3 font-bold text-slate-700">👨‍🔧 ${i.teknisiName || i.teknisi || 'Adib'}</td>
               <td class="p-2.5 sm:p-3">${catBadge}</td>
               <td class="p-2.5 sm:p-3">${payBadge}</td>
